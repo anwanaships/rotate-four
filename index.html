@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rotate Four — a Connect Four variant</title>
+    <meta name="description" content="Connect Four with a twist: the board rotates every 25–60 seconds and gravity reapplies. Two-player hot-seat in your browser." />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Rotate Four</h1>
+      <p class="tagline">Connect four — but every 25–60 seconds the board rotates and gravity reapplies.</p>
+    </header>
+
+    <main class="app-main">
+      <section class="hud" aria-label="Game status">
+        <div class="hud-turn" id="hud-turn" aria-live="polite">
+          <span class="hud-label">Turn</span>
+          <span class="turn-chip" id="turn-chip">
+            <span class="turn-disc" id="turn-disc" aria-hidden="true"></span>
+            <span class="turn-name" id="turn-name">Red</span>
+          </span>
+        </div>
+        <div class="hud-rotation">
+          <span class="hud-label">Next rotation</span>
+          <span class="rotation-time" id="rotation-time" aria-live="off">--s</span>
+        </div>
+        <div class="hud-score" aria-label="Score">
+          <span class="score-cell score-red"><span class="score-disc red"></span><span id="score-red">0</span></span>
+          <span class="score-cell score-yellow"><span class="score-disc yellow"></span><span id="score-yellow">0</span></span>
+        </div>
+      </section>
+
+      <section class="board-wrapper" aria-label="Game board">
+        <div class="board-frame" id="board-frame">
+          <div class="board" id="board" role="grid" aria-rowcount="7" aria-colcount="7"></div>
+          <div class="rotation-overlay" id="rotation-overlay" aria-hidden="true">
+            <span class="rotation-text">Rotating…</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <button id="btn-start" class="btn btn-primary" type="button">Start</button>
+        <button id="btn-restart" class="btn" type="button" disabled>Restart</button>
+        <button id="btn-pause" class="btn" type="button" disabled>Pause rotation</button>
+      </section>
+
+      <section class="banner" id="banner" hidden></section>
+
+      <section class="how-to" aria-label="How to play">
+        <details>
+          <summary>How to play</summary>
+          <ul>
+            <li>Click a column (or press the column number, <kbd>1</kbd>–<kbd>7</kbd>) to drop your disc into a 7×7 grid.</li>
+            <li>Red plays first. Players alternate after each move.</li>
+            <li>First to connect four discs horizontally, vertically, or diagonally wins.</li>
+            <li><strong>Twist:</strong> at a random interval between 25 and 60 seconds the board rotates 90° (clockwise or counter-clockwise) and gravity reapplies — pieces fall into their new positions.</li>
+            <li>If a rotation creates winning lines for both players simultaneously, the round is a draw.</li>
+          </ul>
+        </details>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Made with vanilla HTML/CSS/JS.</span>
+      <a href="https://github.com/anwanaships/rotate-four" target="_blank" rel="noopener">Source on GitHub</a>
+    </footer>
+
+    <script src="./game.js" defer></script>
+  </body>
+</html>
